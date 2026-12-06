@@ -197,7 +197,7 @@ These steps are for Mac computers. Please skip to the Windows section if on Wind
    ```
    vim ~/.bashrc
    ```
-1. Press `i` to enter insert mode. If there are already contents in the file, use the arrow keys to move to the bottom of the file and hit enter to add a new line. We will be adding new lines at the end. DO NOT MODIFY THE EXISITING LINES IN THE FILE. If it's currently empty, that's OK too!
+1. Press `i` to enter insert mode. If there are already contents in the file, use the arrow keys to move to the bottom of the file and hit enter to add a new line. We will be adding new lines at the end. DO NOT MODIFY THE EXISTING LINES IN THE FILE. If it's currently empty, that's OK too!
 1. Add the following line at the bottom of the file:
    ```
    export PATH="$HOME/bin:$PATH"
