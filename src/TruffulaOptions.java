@@ -102,9 +102,21 @@ public class TruffulaOptions  {
    */
   public TruffulaOptions(String[] args) throws IllegalArgumentException, FileNotFoundException {
     // TODO: Replace the below lines with your implementation
-    root = null;
-    showHidden = false;
-    useColor = false;
+    if(args.length == 0) throw new IllegalArgumentException("Empty Argument");
+    boolean hidden = false;
+    boolean color = true;
+
+    
+    for(int i = 0; i < args.length -1; i++){
+      if(args[i].equals("-h")) hidden = true;
+      else if(args[i].equals("-nc")) color = false;
+      else throw new IllegalArgumentException("Unknown Argument");
+    }
+    showHidden = hidden;
+    useColor = color;
+    root = new File(args[args.length-1]);
+    if(!root.exists()) throw new FileNotFoundException("No Directory Exists");
+    if(!root.isDirectory()) throw new FileNotFoundException("File Must be a Directory");
   }
 
   /**
