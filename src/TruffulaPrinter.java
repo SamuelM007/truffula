@@ -105,15 +105,6 @@ public class TruffulaPrinter {
    */
   public void printTree() {
     // REQUIRED: ONLY use java.io, DO NOT use java.nio
-    
-    // Hints:
-    // - Add a recursive helper method
-    // - For Wave 6: Use AlphabeticalFileSorter
-    // DO NOT USE SYSTEM.OUT.PRINTLN
-    // USE out.println instead (will use your ColorPrinter)
-
-    // out.println("printTree was called!");
-    // out.println("My options are: " + options);
 
     printHelper(options.getRoot(), 0);
   }
@@ -137,7 +128,10 @@ public class TruffulaPrinter {
     out.println(output);
 
     if(isDir){
-      for(File subFile : file.listFiles()){
+      File[] subFiles = file.listFiles();
+
+      if(subFiles != null) AlphabeticalFileSorter.sort(subFiles);
+      for(File subFile : subFiles){
         if(!options.isShowHidden() && subFile.isHidden())continue;
         printHelper(subFile,depth+1);
       }
