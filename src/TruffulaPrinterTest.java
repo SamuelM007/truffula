@@ -151,6 +151,60 @@ public class TruffulaPrinterTest {
     }
 
     @Test
+    public void testPrintTree_HideHidden_SubFoldersIndented(@TempDir File tempDir) throws IOException {
+        File root = new File(tempDir, "root");
+        assertTrue(root.mkdir());
+
+        File sub = new File(root, "sub");
+        assertTrue(sub.mkdir());
+
+        File file = new File(sub,"file.txt");
+        assertTrue(file.createNewFile());
+
+        createHiddenFile(sub,".hidden.txt");
+
+
+        TruffulaOptions options = new TruffulaOptions(root, false, true);
+
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+        TruffulaPrinter printer = new TruffulaPrinter(options, printStream);
+
+        printer.printTree();
+
+        String output = baos.toString();
+    
+        assertTrue(!output.toString().contains(".hidden.txt"));
+    }
+    
+    @Test
+    public void testPrintTree_ShowHidden_SubFoldersIndented(@TempDir File tempDir) throws IOException {
+        File root = new File(tempDir, "root");
+        assertTrue(root.mkdir());
+
+        File sub = new File(root, "sub");
+        assertTrue(sub.mkdir());
+
+        File file = new File(sub,"file.txt");
+        assertTrue(file.createNewFile());
+
+        createHiddenFile(sub,".hidden.txt");
+
+
+        TruffulaOptions options = new TruffulaOptions(root, true, true);
+
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+        TruffulaPrinter printer = new TruffulaPrinter(options, printStream);
+
+        printer.printTree();
+
+        String output = baos.toString();
+    
+        assertTrue(output.toString().contains(".hidden.txt"));
+    }
+
+    @Test
     public void testPrintTree_Simple_SubFoldersIndented(@TempDir File tempDir) throws IOException {
 
         File root = new File(tempDir, "root");
