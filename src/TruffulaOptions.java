@@ -101,7 +101,6 @@ public class TruffulaOptions  {
    * @throws FileNotFoundException if the directory cannot be found or if the path points to a file
    */
   public TruffulaOptions(String[] args) throws IllegalArgumentException, FileNotFoundException {
-    // TODO: Replace the below lines with your implementation
     if(args.length == 0) throw new IllegalArgumentException("Empty Argument");
     boolean hidden = false;
     boolean color = true;
