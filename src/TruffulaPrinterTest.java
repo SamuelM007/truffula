@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TruffulaPrinterTest {
@@ -174,7 +175,8 @@ public class TruffulaPrinterTest {
 
         String output = baos.toString();
     
-        assertTrue(!output.toString().contains(".hidden.txt"));
+        assertFalse(output.contains(".hidden.txt"));
+        assertTrue(output.contains("file.txt"));
     }
     
     @Test
@@ -201,11 +203,11 @@ public class TruffulaPrinterTest {
 
         String output = baos.toString();
     
-        assertTrue(output.toString().contains(".hidden.txt"));
+        assertTrue(output.contains(".hidden.txt"));
     }
 
     @Test
-    public void testPrintTree_Simple_SubFoldersIndented(@TempDir File tempDir) throws IOException {
+    public void testPrintTree_SimpleNoColor_SubFoldersIndented(@TempDir File tempDir) throws IOException {
 
         File root = new File(tempDir, "root");
         assertTrue(root.mkdir());
@@ -213,10 +215,13 @@ public class TruffulaPrinterTest {
         File sub = new File(root, "sub");
         assertTrue(sub.mkdir());
 
-        File file = new File(sub,"file.txt");
+        File subber = new File(sub,"sub");
+        assertTrue(subber.mkdir());
+
+        File file = new File(subber,"file.txt");
         assertTrue(file.createNewFile());
 
-        TruffulaOptions options = new TruffulaOptions(root, false, true);
+        TruffulaOptions options = new TruffulaOptions(root, false, false);
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         PrintStream printStream = new PrintStream(baos);
@@ -234,6 +239,50 @@ public class TruffulaPrinterTest {
         StringBuilder expected = new StringBuilder();
         expected.append(white).append("root/").append(nl).append(reset);
         expected.append(white).append("   sub/").append(nl).append(reset);
+        expected.append(white).append("      sub/").append(nl).append(reset);
+        expected.append(white).append("         file.txt").append(nl).append(reset);
+        
+
+        // Assert that the output matches the expected output exactly
+        assertEquals(expected.toString(), output);
+    }
+
+    @Test
+    public void testPrintTree_SimpleWithColor_SubFoldersIndented(@TempDir File tempDir) throws IOException {
+
+        File root = new File(tempDir, "root");
+        assertTrue(root.mkdir());
+
+        File sub = new File(root, "sub");
+        assertTrue(sub.mkdir());
+
+        File subber = new File(sub,"sub");
+        assertTrue(subber.mkdir());
+
+        File file = new File(subber,"file.txt");
+        assertTrue(file.createNewFile());
+
+        TruffulaOptions options = new TruffulaOptions(root, false, true);
+
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+        TruffulaPrinter printer = new TruffulaPrinter(options, printStream);
+
+        printer.printTree();
+
+        String output = baos.toString();
+        String nl = System.lineSeparator();
+
+        // Build expected output with exact colors and indentation
+        ConsoleColor reset = ConsoleColor.RESET;
+        ConsoleColor white = ConsoleColor.WHITE;
+        ConsoleColor purple = ConsoleColor.PURPLE;
+        ConsoleColor yellow = ConsoleColor.YELLOW;
+
+        StringBuilder expected = new StringBuilder();
+        expected.append(white).append("root/").append(nl).append(reset);
+        expected.append(purple).append("   sub/").append(nl).append(reset);
+        expected.append(yellow).append("      sub/").append(nl).append(reset);
         expected.append(white).append("      file.txt").append(nl).append(reset);
         
 
