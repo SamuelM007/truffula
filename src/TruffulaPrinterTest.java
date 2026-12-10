@@ -283,7 +283,7 @@ public class TruffulaPrinterTest {
         expected.append(white).append("root/").append(nl).append(reset);
         expected.append(purple).append("   sub/").append(nl).append(reset);
         expected.append(yellow).append("      sub/").append(nl).append(reset);
-        expected.append(white).append("      file.txt").append(nl).append(reset);
+        expected.append(white).append("         file.txt").append(nl).append(reset);
         
 
         // Assert that the output matches the expected output exactly

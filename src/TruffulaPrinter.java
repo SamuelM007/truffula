@@ -130,6 +130,10 @@ public class TruffulaPrinter {
     output += file.getName();
     if(isDir) output += "/";
 
+    if(options.isUseColor()){
+      out.setCurrentColor(colorSequence.get(depth % colorSequence.size()));
+    }
+
     out.println(output);
 
     if(isDir){
