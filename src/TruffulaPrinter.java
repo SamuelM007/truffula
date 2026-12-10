@@ -134,6 +134,7 @@ public class TruffulaPrinter {
 
     if(isDir){
       for(File subFile : file.listFiles()){
+        if(!options.isShowHidden() && subFile.isHidden())continue;
         printHelper(subFile,depth+1);
       }
     }
