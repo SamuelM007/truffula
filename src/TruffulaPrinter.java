@@ -124,7 +124,7 @@ public class TruffulaPrinter {
 
     String output = "";
     for(int i = 0; i < depth; i++){
-      output = " " + output;
+      output = "   " + output;
     }
 
     output += file.getName();

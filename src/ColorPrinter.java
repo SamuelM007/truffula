@@ -87,7 +87,7 @@ public class ColorPrinter {
    */
   public void print(String message, boolean reset) {
     printStream.print(currentColor + message);
-    if(reset) printStream.print( currentColor = ConsoleColor.RESET);
+    if(reset) printStream.print(ConsoleColor.RESET);
   }
 
   /**
